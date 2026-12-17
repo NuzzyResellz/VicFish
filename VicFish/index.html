@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10130d">
+<title>VicFish — Victoria's Fishing Community</title>
+<meta name="description" content="Victorian fishing spots, species, rigs and a catch logbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+<header class="site-header"><div class="nav-container">
+  <a href="#home" class="brand"><span class="brand-name">Vic<span>Fish</span></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#explore" class="nav-link">Species</a>
+    <a href="#waterways" class="nav-link">Fishing map</a>
+    <a href="#rigs" class="nav-link">Rigs &amp; lures</a>
+    <a href="#journal" class="nav-link">Logbook</a>
+    <a href="#community" class="nav-link">Community</a>
+    <a href="#forum" class="nav-link">Forum</a>
+    <a href="#premium" class="nav-link nav-premium-link">Premium</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="nav-login" id="openLogin">Log in</button>
+    <button class="button button-small" id="openSignup">Join VicFish ↗</button>
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">☰</button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero-section" id="home">
+  <div class="hero-content">
+    <div class="eyebrow"><span class="status-dot"></span>BUILT FOR VICTORIAN ANGLERS</div>
+    <h1>KNOW THE<br><span>WATER.</span><br>FIND THE FISH.</h1>
+    <p class="hero-description">Your home for Victorian fishing. Discover waterways, explore species, find the right setup and log your catches.</p>
+    <div class="hero-buttons">
+      <a href="#waterways" class="button">Explore fishing spots ↗</a>
+      <a href="#explore" class="button button-outline">Discover species</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong id="speciesCount">0</strong><span>SPECIES</span></div><div class="stat-divider"></div>
+      <div class="hero-stat"><strong id="waterwayCount">0</strong><span>WATERWAYS</span></div><div class="stat-divider"></div>
+      <div class="hero-stat"><strong>VIC</strong><span>FRESH &amp; SALT</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-frame" id="heroImage">
+      <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="haSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060a"/><stop offset=".45" stop-color="#16240a"/><stop offset=".72" stop-color="#5b6e06"/><stop offset="1" stop-color="#a6f000"/></linearGradient>
+<radialGradient id="haSun"><stop offset="0" stop-color="#ff9b38"/><stop offset=".35" stop-color="#ff7a00" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+<linearGradient id="haWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6f000" stop-opacity=".95"/><stop offset=".35" stop-color="#3a4d0b"/><stop offset="1" stop-color="#070a05"/></linearGradient>
+<linearGradient id="haHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26360d"/><stop offset="1" stop-color="#0c1306"/></linearGradient>
+<linearGradient id="haMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6f000" stop-opacity="0"/><stop offset=".5" stop-color="#a6f000" stop-opacity=".2"/><stop offset="1" stop-color="#a6f000" stop-opacity="0"/></linearGradient>
+<pattern id="haTrees" width="64" height="44" patternUnits="userSpaceOnUse"><path d="M0 44Q14 6 32 44Q46 14 64 44Z" fill="#0b1206"/></pattern>
+</defs>
+<rect width="800" height="600" fill="url(#haSky)"/>
+<g class="ha-stars" fill="#f4ffa0"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="110" r="1.2"/><circle cx="330" cy="50" r="1.8"/><circle cx="450" cy="120" r="1.2"/><circle cx="600" cy="70" r="1.6"/><circle cx="710" cy="130" r="1.3"/><circle cx="150" cy="170" r="1.1"/><circle cx="560" cy="170" r="1.3"/><circle cx="30" cy="130" r="1.2"/><circle cx="760" cy="40" r="1.5"/></g>
+<circle cx="520" cy="338" r="240" fill="url(#haSun)"/><circle cx="520" cy="338" r="46" fill="#f6ffa8"/>
+<path d="M0 330L70 290L150 318L240 268L330 316L420 282L520 330L610 296L700 322L800 288V380H0Z" fill="#1d2c0b" opacity=".92"/>
+<path d="M0 362L90 322L190 352L300 312L400 350L520 336L640 340L760 316L800 330V410H0Z" fill="url(#haHill)"/>
+<rect class="ha-mist" x="-40" y="326" width="880" height="70" fill="url(#haMist)"/>
+<rect y="370" width="800" height="44" fill="url(#haTrees)"/>
+<rect y="404" width="800" height="200" fill="#0b1207"/><path d="M0 404Q200 392 400 402T800 396V440H0Z" fill="#101a08"/><path d="M478 346C500 372 446 396 440 426C432 470 380 520 300 600H800V560C700 520 640 470 620 430C606 396 560 376 566 346Z" fill="url(#haWater)"/>
+<g class="ha-shimmer" stroke="#f6ffa8" stroke-linecap="round" stroke-width="3"><line x1="508" y1="356" x2="534" y2="356" opacity=".9"/><line x1="498" y1="374" x2="544" y2="374" opacity=".8"/><line x1="492" y1="394" x2="552" y2="394" opacity=".7"/><line x1="486" y1="418" x2="560" y2="418" opacity=".6"/><line x1="476" y1="446" x2="572" y2="446" opacity=".5"/><line x1="462" y1="478" x2="588" y2="478" opacity=".4"/><line x1="440" y1="512" x2="612" y2="512" opacity=".3"/></g>
+<ellipse class="ha-ripple" cx="410" cy="500" rx="26" ry="6" fill="none" stroke="#a6f000" stroke-opacity=".6"/>
+<g class="ha-fish"><path d="M392 484q14-16 32-4l10-7-3 13 3 13-10-7q-14 8-32-8z" fill="#a6f000"/></g>
+<path d="M0 420C120 410 240 440 300 600H0Z" fill="#070a05"/><path d="M800 430C740 440 700 500 690 600H800Z" fill="#070a05"/>
+<g stroke="#050703" stroke-linecap="round" fill="none"><path d="M120 600C124 520 100 470 128 400" stroke-width="16"/><path d="M128 410C90 380 60 360 30 340M135 405C150 370 190 350 230 340M130 432C100 422 70 426 40 410" stroke-width="7"/></g>
+<g fill="#060903"><ellipse cx="36" cy="336" rx="40" ry="22"/><ellipse cx="66" cy="352" rx="34" ry="20"/><ellipse cx="228" cy="334" rx="46" ry="24"/><ellipse cx="190" cy="352" rx="34" ry="20"/><ellipse cx="132" cy="382" rx="48" ry="24"/><ellipse cx="728" cy="372" rx="30" ry="16"/><ellipse cx="760" cy="388" rx="26" ry="14"/><ellipse cx="700" cy="392" rx="26" ry="14"/></g>
+<path d="M740 600C742 540 726 500 738 430" stroke="#050703" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M738 440C716 420 700 410 690 398M738 436C752 420 768 408 782 396" stroke="#050703" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g stroke="#0a0f06" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M300 600Q296 570 304 548"/><path d="M318 600Q316 566 326 540"/><path d="M280 600Q278 575 270 556"/><path d="M690 600Q688 570 696 548"/><path d="M706 600Q710 568 700 542"/><path d="M672 600Q668 578 660 560"/><path d="M340 600Q336 580 346 562"/></g>
+<g class="ha-birds" stroke="#0a0f06" fill="none" stroke-width="2" stroke-linecap="round"><path d="M610 200q8-8 16 0q8-8 16 0"/><path d="M650 232q6-6 12 0q6-6 12 0"/><path d="M580 236q5-5 10 0q5-5 10 0"/></g>
+<g fill="#f6ffa8"><circle class="ha-fire" cx="200" cy="470" r="2.6" style="animation-delay:0s"/><circle class="ha-fire" cx="260" cy="520" r="2.2" style="animation-delay:1.2s"/><circle class="ha-fire" cx="620" cy="500" r="2.6" style="animation-delay:2.1s"/><circle class="ha-fire" cx="690" cy="470" r="2" style="animation-delay:.6s"/><circle class="ha-fire" cx="160" cy="540" r="2.4" style="animation-delay:3s"/><circle class="ha-fire" cx="560" cy="560" r="2" style="animation-delay:1.8s"/></g>
+</svg></div>
+      <div class="hero-image-overlay"></div>
+      <div class="hero-image-label"><span class="image-label-dot"></span><span id="heroLabel">VICTORIAN WATERWAYS</span></div>
+      <button class="hero-shuffle" id="heroShuffle" type="button">NEW SCENE ↻</button>
+      <div class="hero-image-caption"><span>YOUR NEXT SESSION STARTS HERE</span><strong>GET OUT THERE.</strong></div>
+    </div>
+    <div class="hero-floating-card">
+      <span class="floating-icon">⌖</span>
+      <div><strong>Find your water</strong><span>Explore spots across Victoria</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quick-search-section">
+  <div class="quick-search">
+    <div class="search-icon">⌕</div>
+    <input type="search" id="globalSearch" placeholder="Search fish, waterways, rigs..." autocomplete="off">
+    <button id="globalSearchButton" class="search-button">SEARCH ↗</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+</section>
+
+<section class="section species-section" id="explore">
+  <div class="section-heading"><div>
+    <span class="section-kicker">KNOW YOUR TARGET</span>
+    <h2>THE SPECIES <span>DATABASE.</span></h2>
+    <p class="section-subtitle">Freshwater and saltwater species. Tap a fish for rigs, bait, locations and tactics.</p>
+  </div><a href="#explore" class="text-link" id="viewAllSpecies">VIEW ALL ↗</a></div>
+  <div class="species-controls">
+    <div class="species-search"><span>⌕</span><input type="search" id="speciesSearch" placeholder="Search species (e.g. callop, bream)..."></div>
+    <div class="filter-buttons" id="speciesFilters">
+      <button class="filter-button active" data-filter="all">All fish</button>
+      <button class="filter-button" data-filter="freshwater">Freshwater</button>
+      <button class="filter-button" data-filter="saltwater">Saltwater</button>
+      <button class="filter-button" data-filter="estuary">Estuary</button>
+      <button class="filter-button" data-filter="protected">Protected</button>
+    </div>
+  </div>
+  <div class="species-grid" id="speciesGrid"><div class="loading-state">LOADING SPECIES...</div></div>
+</section>
+
+<div class="modal-backdrop" id="speciesModal"><div class="modal-panel">
+  <button class="modal-close" data-close-modal aria-label="Close">×</button>
+  <div id="speciesModalContent"></div>
+</div></div>
+
+<div class="modal-backdrop" id="rigGuideModal"><div class="modal-panel rig-guide-modal" role="dialog" aria-modal="true" aria-labelledby="rigGuideTitle">
+  <button class="modal-close" data-close-modal aria-label="Close field guide">×</button>
+  <div id="rigGuideContent"></div>
+</div></div>
+
+<section class="section waterways-section" id="waterways">
+  <div class="section-heading"><div>
+    <span class="section-kicker">FIND YOUR NEXT SESSION</span>
+    <h2>EXPLORE THE <span>WATER.</span></h2>
+    <p class="section-subtitle">Explore Victorian waterways with species suggestions matched to freshwater, tidal and coastal habitats.</p>
+  </div></div>
+  <div class="map-layout">
+    <aside class="map-sidebar">
+      <div class="map-sidebar-header"><span class="section-kicker">LOCATION FINDER</span><h3>FIND A <span>WATERWAY.</span></h3></div>
+      <div class="map-search-box"><input type="search" id="waterwaySearch" placeholder="Search waterways..."><button id="waterwaySearchButton" aria-label="Search">⌕</button></div>
+      <div class="waterway-filters" id="waterwayFilters">
+        <button class="water-filter active" data-water-filter="all">All</button>
+        <button class="water-filter" data-water-filter="river">Rivers</button>
+        <button class="water-filter" data-water-filter="lake">Lakes</button>
+        <button class="water-filter" data-water-filter="estuary">Estuaries</button>
+      </div>
+      <label class="region-filter-label" for="waterwayRegion">REGION
+        <select id="waterwayRegion"><option value="all">All regions</option></select>
+      </label>
+      <div class="waterway-list" id="waterwayList"></div>
+    </aside>
+    <div class="map-main">
+      <div class="map-topbar"><div><span class="map-live-dot"></span><span id="mapLocationLabel">VICTORIA, AUSTRALIA</span></div><span class="map-provider-label">ESRI · VICMAP HYDRO</span></div>
+          <div id="map" role="application" aria-label="Esri map of Victorian waterways"></div>
+      <div class="map-bottom-bar"><span class="map-legend"><i class="legend-river"></i>RIVER <i class="legend-lake"></i>LAKE <i class="legend-estuary"></i>ESTUARY / COAST</span><button class="text-link" id="mapReset" type="button">RESET VIEW ⟲</button>
+            <button class="text-link" id="nearMeButton" type="button">NEAREST TO ME ⌖</button>
+            <a id="mapExternalLink" href="https://www.google.com/maps/search/fishing+Victoria+Australia/" target="_blank" rel="noopener noreferrer">OPEN FULL MAP ↗</a></div>
+    </div>
+  </div>
+  <div class="map-disclaimer"><strong>FISH RESPONSIBLY.</strong> Vicmap Hydro points mark approximate waterbody centres; access and fishing are not confirmed at every site. Species suggestions are habitat-matched, not verified catches. Check local access, conditions and current fishing regulations before your trip.</div>
+</section>
+
+<section class="section waterway-details-section">
+  <div class="waterway-detail-card" id="waterwayDetailContent">
+    <div class="waterway-detail-empty"><span class="section-kicker">LOCATION INTELLIGENCE</span><h3>SELECT A <span>WATERWAY.</span></h3><p>Choose a location to see likely species and fishing approaches.</p></div>
+  </div>
+</section>
+
+<section class="section rigs-section" id="rigs">
+  <div class="section-heading"><div>
+    <span class="section-kicker">BUILD YOUR SETUP</span>
+    <h2>THE RIG &amp; <span>LURE LIBRARY.</span></h2>
+    <p class="section-subtitle">Select any rig image or open its field guide for setup, target species and presentation advice. Photos are source-checked; unverified tackle images stay labelled as diagrams.</p>
+  </div></div>
+  <div class="rig-controls">
+    <div class="rig-search"><span>⌕</span><input type="search" id="rigSearch" placeholder="Search rigs and lures..."></div>
+    <div class="filter-buttons" id="rigFilters">
+      <button class="filter-button active" data-rig-filter="all">All</button>
+      <button class="filter-button" data-rig-filter="bait">Bait rigs</button>
+      <button class="filter-button" data-rig-filter="soft-plastic">Soft plastics</button>
+      <button class="filter-button" data-rig-filter="hardbody">Hardbodies</button>
+      <button class="filter-button" data-rig-filter="surface">Surface</button>
+      <button class="filter-button" data-rig-filter="metal">Metals &amp; blades</button>
+    </div>
+  </div>
+  <section class="paddle-guide" id="paddleTails" aria-labelledby="paddleGuideTitle">
+    <div class="paddle-guide-heading">
+      <span class="section-kicker">SOFT-PLASTIC FIELD GUIDE</span>
+      <h3 id="paddleGuideTitle">PADDLE-TAILS: <span>READ THE ACTION.</span></h3>
+      <p>A paddle tail is a flexible baitfish profile with a flattened tail fin. Water pressure makes the tail kick and roll on a steady retrieve, even at modest speed.</p>
+    </div>
+    <div class="paddle-guide-layout">
+      <figure class="paddle-guide-figure">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Twister_2008_G01.jpg/960px-Twister_2008_G01.jpg" alt="Two jigged soft-plastic lures showing different baitfish bodies, colours and paddle-tail shapes" loading="lazy">
+        <div class="paddle-guide-photo-placeholder" hidden>PHOTO UNAVAILABLE · ORIGINAL SOURCE LINK BELOW</div>
+        <figcaption>Different body proportions, colours and tail profiles. Photo: George Chernilevsky, public domain.</figcaption>
+        <a href="https://commons.wikimedia.org/wiki/File:Twister_2008_G01.jpg" target="_blank" rel="noopener noreferrer">VIEW ORIGINAL PHOTO &amp; SOURCE ↗</a>
+      </figure>
+      <div class="paddle-guide-details">
+        <div class="paddle-guide-copy">
+          <h4>Pick a profile and match the water</h4>
+          <p>Short, compact bodies with smaller tails suit finesse presentations and calmer water. Longer bodies and broader tails push more water and suit larger baitfish profiles, wind, current or low light. Natural baitfish colours are a useful start in clear water; brighter or darker contrasts can help in stained water. Let visibility and local bait guide colour rather than treating one shade as universal.</p>
+        </div>
+        <div class="paddle-guide-facts">
+          <article><strong>Jighead styles</strong><p>Round or fish-head jigheads for a straight swim; stand-up heads for bottom contact; screw-lock swimbait heads for larger plastics; an offset weedless hook where cover calls for it. Keep the hook point aligned on top and the plastic straight.</p></article>
+          <article><strong>Where to fish</strong><p>Estuary flats, channels and drop-offs; lake weed edges and submerged timber; river current seams and snags; and bay or reef edges when targeting suitable saltwater species. Choose head weight for depth and current.</p></article>
+          <article><strong>Three retrieves</strong><p>Slow-roll just fast enough to make the tail work; lift-and-drop to cover the bottom; or twitch, pause and let the plastic settle beside structure. Change pace and depth before changing everything else.</p></article>
+        </div>
+      </div>
+    </div>
+    <div class="paddle-guide-species" aria-label="Paddle-tail applications by species">
+      <article><strong>Flathead</strong><span>Compact to medium baitfish profiles; slow-roll and pause over sand or channel edges.</span></article>
+      <article><strong>Estuary perch &amp; bass</strong><span>Smaller plastics on light heads; swim or hop beside timber, pylons and current seams.</span></article>
+      <article><strong>Murray &amp; golden perch</strong><span>Match the profile to local bait; work weed, timber and drop-offs with a steady swim or lift-and-drop.</span></article>
+      <article><strong>Snapper</strong><span>Medium baitfish profiles around suitable bay and reef structure; use enough head to stay in contact.</span></article>
+      <article><strong>Kingfish</strong><span>Larger, robust swimbaits can suit kingfish feeding on sizeable baitfish; use only where the bait and setting make sense, with tackle matched to powerful fish.</span></article>
+    </div>
+    <p class="paddle-guide-note">Sizes, colours and jighead weights are starting points, not fixed rules. Adjust for local bait, depth, current, cover and fish size.</p>
+  </section>
+  <div class="rig-grid" id="rigGrid"></div>
+  <div class="map-disclaimer"><strong>LEADER STRENGTHS.</strong> Ranges in lb are starting points only. Adjust for target size, structure, drag and mainline; check the linked guide for the full setup.</div>
+</section>
+
+<section class="section bait-section" id="bait">
+  <div class="section-heading"><div>
+    <span class="section-kicker">WHAT TO PUT ON THE HOOK</span>
+    <h2>BAIT <span>GUIDE.</span></h2>
+    <p class="section-subtitle">Common baits and what they catch. Check bait rules for your waterway before you go.</p>
+  </div></div>
+  <div class="rig-grid" id="baitGrid"></div>
+</section>
+
+<section class="section journal-section" id="journal">
+  <div class="section-heading"><div>
+    <span class="section-kicker">YOUR PERSONAL FISHING LOG</span>
+    <h2>RECORD THE <span>MOMENT.</span></h2>
+    <p class="section-subtitle">Log catches with photos. Choose who can see each one.</p>
+  </div></div>
+  <div class="journal-layout">
+    <div class="journal-form-card">
+      <div class="card-heading"><span class="section-kicker">NEW ENTRY</span><h3>LOG A <span>CATCH.</span></h3></div>
+      <form id="catchForm">
+        <div class="form-row">
+          <div class="form-group"><label for="catchSpecies">FISH SPECIES</label><select id="catchSpecies" required><option value="">Choose a species</option></select></div>
+          <div class="form-group"><label for="catchLength">LENGTH (CM)</label><input type="number" id="catchLength" min="1" max="500" placeholder="e.g. 62"></div>
+        </div>
+        <div class="form-group"><label for="catchLocation">WATERWAY / LOCATION</label><input type="text" id="catchLocation" placeholder="Where did you catch it?" required></div>
+        <div class="form-row">
+          <div class="form-group"><label for="catchDate">DATE CAUGHT</label><input type="date" id="catchDate" required></div>
+          <div class="form-group"><label for="catchVisibility">WHO CAN SEE IT</label>
+            <select id="catchVisibility"><option value="public">Everyone</option><option value="followers">Followers only</option><option value="private">Only me</option></select></div>
+        </div>
+        <div class="form-group"><label for="catchPhoto">CATCH PHOTO</label>
+          <label class="photo-upload-area" for="catchPhoto"><span class="upload-symbol">＋</span><strong>UPLOAD YOUR PHOTO</strong><span>Choose an image from your device</span></label>
+          <input type="file" id="catchPhoto" accept="image/*" hidden><div id="photoPreview" class="photo-preview"></div></div>
+        <div class="form-group"><label for="catchNotes">SESSION NOTES</label><textarea id="catchNotes" rows="3" placeholder="Bait, lure, conditions..."></textarea></div>
+        <button type="submit" class="button button-full">SAVE CATCH ↗</button>
+        <p class="form-message" id="catchFormMessage"></p>
+      </form>
+    </div>
+    <div class="journal-display-card">
+      <div class="journal-display-header"><div><span class="section-kicker">YOUR RECORD</span><h3>THE CATCH <span>LOG.</span></h3></div><span class="record-icon">✦</span></div>
+      <div class="journal-stats">
+        <div><strong id="totalCatches">0</strong><span>TOTAL CATCHES</span></div>
+        <div><strong id="speciesCaught">0</strong><span>SPECIES</span></div>
+        <div><strong id="largestCatch">—</strong><span>PERSONAL BEST</span></div>
+      </div>
+      <div class="catch-list-heading"><span>RECENT CATCHES</span><span id="catchCountLabel">0 ENTRIES</span></div>
+      <div class="catch-list" id="catchList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section community-section" id="community">
+  <div class="section-heading"><div>
+    <span class="section-kicker">FROM THE COMMUNITY</span>
+    <h2>ANGLERS <span>TOGETHER.</span></h2>
+    <p class="section-subtitle">Public catches shared by VicFish members.</p>
+  </div><button class="button button-outline" id="communityLoginButton">JOIN THE COMMUNITY ↗</button></div>
+  <div class="catch-search">
+    <div class="catch-search-box"><span>⌕</span><input type="search" id="catchSearch" placeholder='Search catches: "50cm snapper", "under 20cm", "over 80cm murray cod"'><button class="button button-small" id="catchSearchButton">SEARCH ↗</button></div>
+    <div class="catch-search-box"><span>☺</span><input type="search" id="profileSearch" placeholder="Search anglers by username..."><button class="button button-small" id="profileSearchButton">FIND ↗</button></div>
+    <div id="searchPanel" class="search-panel" hidden></div>
+  </div>
+  <div class="community-grid" id="communityFeed"><div class="empty-state"><span>✦</span><strong>THE COMMUNITY IS WAITING.</strong><p>Public catches appear here once accounts are connected.</p></div></div>
+</section>
+
+<section class="section forum-section" id="forum">
+  <div class="section-heading"><div>
+    <span class="section-kicker">ASK. ANSWER. LEARN.</span>
+    <h2>THE ANGLERS’ <span>FORUM.</span></h2>
+    <p class="section-subtitle">Ask where the fish are biting, what rig to use, or help another angler out.</p>
+  </div></div>
+  <div class="fx-layout">
+    <aside class="fx-side">
+      <div class="fx-search"><span>⌕</span><input type="search" id="forumSearch" placeholder="Search the forum..."></div>
+      <div class="fx-title">TOPICS</div>
+      <div class="fx-cats" id="forumCats"></div>
+      <div class="fx-title">SORT BY</div>
+      <div class="fx-sort" id="forumSort"><button class="active" data-sort="new" type="button">NEWEST</button><button data-sort="hot" type="button">MOST REPLIES</button></div>
+      <div class="fx-stats" id="forumStats"></div>
+    </aside>
+    <div class="fx-col">
+      <div class="fx-card">
+        <span class="section-kicker">START A CONVERSATION</span>
+        <h3>ASK THE <span>ANGLERS.</span></h3>
+        <form id="forumForm" hidden>
+          <div class="form-row">
+            <div class="form-group"><label for="forumCategory">TOPIC</label><select id="forumCategory"></select></div>
+            <div class="form-group"><label for="forumTitle">QUESTION OR TITLE</label><input type="text" id="forumTitle" maxlength="120" placeholder="e.g. Best bait for Lake Eildon cod?" required></div>
+          </div>
+          <div class="form-group"><label for="forumBody">DETAILS</label><textarea id="forumBody" rows="3" maxlength="5000" placeholder="Tell us what you know and what you need..." required></textarea></div>
+          <button type="submit" class="button">POST ↗</button><p class="form-message" id="forumMessage"></p>
+        </form>
+        <div id="forumLogin"><p>Log in to ask a question or reply.</p><button class="button button-outline" id="forumLoginButton" type="button">LOG IN ↗</button></div>
+      </div>
+      <div class="fx-list" id="forumList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section regulations-section" id="regulations">
+  <div class="regulations-panel">
+    <div class="regulations-copy">
+      <span class="section-kicker">KNOW THE RULES</span>
+      <h2>FISH SMART.<br><span>FISH RESPONSIBLY.</span></h2>
+      <p>Rules change by species, waterway and season. Always check the current Victorian Fisheries Authority guide before fishing.</p>
+      <a href="https://vfa.vic.gov.au/recreational-fishing/recreational-fishing-guide" target="_blank" rel="noopener noreferrer" class="button">OFFICIAL VFA GUIDE ↗</a>
+    </div>
+    <div class="regulation-cards">
+      <article class="regulation-card"><span class="regulation-icon">!</span><div><strong>MURRAY COD</strong><p>General closed season 1 September to 30 November inclusive. Some waters have exemptions.</p></div></article>
+      <article class="regulation-card"><span class="regulation-icon">×</span><div><strong>TROUT COD</strong><p>Protected. Do not target, take or possess. Release accidental catches with care.</p></div></article>
+      <article class="regulation-card"><span class="regulation-icon">0</span><div><strong>MACQUARIE PERCH</strong><p>Statewide bag limit is zero. Check the official rules.</p></div></article>
+      <div class="regulation-footnote">Quick reference only. Confirm everything with the VFA before you fish.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section premium-section" id="premium">
+  <div class="premium-panel">
+    <div class="premium-intro">
+      <span class="section-kicker">MORE WATER. MORE TO LEARN.</span>
+      <h2>VICFISH <span>PREMIUM.</span></h2>
+      <p>Keep today's VicFish guide free. Premium adds an expanded Victorian water atlas and extra native-species profiles.</p>
+    </div>
+    <div class="premium-benefits">
+      <article><span class="premium-benefit-icon">⌖</span><div><strong>400+ WATERWAYS</strong><p>More mapped features sourced from Vicmap Hydro, with approximate centres clearly identified.</p></div></article>
+      <article><span class="premium-benefit-icon">✦</span><div><strong>MORE NATIVE SPECIES</strong><p>Five additional native-fish profiles, including identification and conservation notes.</p></div></article>
+    </div>
+    <div class="premium-actions">
+      <div class="premium-price"><strong>AU$9.99</strong><span> / month · recurring</span></div>
+      <button class="button" id="premiumCheckoutButton" type="button">JOIN PREMIUM ↗</button>
+      <button class="button button-outline" id="refreshPremiumAccess" type="button" hidden>REFRESH ACCESS ↻</button>
+      <button class="button button-outline" id="managePremiumButton" type="button" hidden>MANAGE / CANCEL ↗</button>
+      <p class="premium-status" id="premiumStatus" role="status" aria-live="polite">Sign in to start. Premium checkout requires the secure server setup.</p>
+    </div>
+    <p class="premium-disclaimer">Waterway features are sourced from <a href="https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/ArcGIS/rest/services/Vicmap_Hydro/FeatureServer" target="_blank" rel="noopener noreferrer">Vicmap Hydro</a> (© State of Victoria, Department of Transport and Planning, CC BY 4.0). Approximate map centres do not confirm public access, fish presence or fishing suitability. Check local access and current regulations before fishing.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <a href="#home" class="brand"><span class="brand-name">Vic<span>Fish</span></span></a>
+    <p>Built for Victorian anglers.<br>Discover your water.</p>
+    <div class="footer-links"><a href="#explore">Species</a><a href="#waterways">Waterways</a><a href="#rigs">Rigs &amp; lures</a><a href="#journal">Logbook</a><a href="#regulations">Rules</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 VICFISH</span><a href="#home">BACK TO TOP ↑</a></div>
+</footer>
+
+<div class="modal-backdrop" id="authModal"><div class="modal-panel auth-panel">
+  <button class="modal-close" data-close-modal aria-label="Close">×</button>
+  <div class="auth-heading"><span class="section-kicker">YOUR FISHING COMMUNITY</span>
+    <h2 id="authTitle">WELCOME <span>BACK.</span></h2>
+    <p id="authSubtitle">Log in to access your fishing journal and profile.</p></div>
+  <div class="auth-tabs"><button class="auth-tab active" id="loginTab" type="button">LOG IN</button><button class="auth-tab" id="signupTab" type="button">CREATE ACCOUNT</button></div>
+  <form id="authForm">
+    <div class="form-group" id="usernameGroup" hidden><label for="authUsername">USERNAME</label><input type="text" id="authUsername" placeholder="Choose a username" autocomplete="username"></div>
+    <div class="form-group"><label for="authEmail">EMAIL</label><input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" required></div>
+    <div class="form-group"><label for="authPassword">PASSWORD</label><input type="password" id="authPassword" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required></div>
+    <button type="submit" class="button button-full" id="authSubmitButton">LOG IN ↗</button>
+    <p class="form-message" id="authMessage"></p>
+  </form>
+</div></div>
+
+<div class="modal-backdrop" id="profileModal"><div class="modal-panel profile-panel">
+  <button class="modal-close" data-close-modal aria-label="Close">×</button>
+  <div id="profileContent"></div>
+</div></div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+</body>
+</html>
